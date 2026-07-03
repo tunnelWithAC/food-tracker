@@ -13,6 +13,7 @@ test('formatters match wireframe copy', () => {
   expect(formatStepper('2025-06-24')).toBe('Tue · Jun 24')
   expect(formatDayCol('2025-06-23')).toBe('Mon 23')
   expect(formatWeekRange('2025-06-24')).toBe('Jun 24 – 30')
+  expect(formatWeekRange('2025-06-28')).toBe('Jun 28 – Jul 4')
   expect(formatSlot(8)).toBe('8:00')
   expect(formatSlot(15)).toBe('15:00')
   expect(formatHour(7)).toBe('7am')
