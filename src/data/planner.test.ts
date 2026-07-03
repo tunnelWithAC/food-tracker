@@ -9,6 +9,8 @@ describe('planner', () => {
   it('nextWorkingDay skips weekends', () => {
     expect(nextWorkingDay('2026-07-03')).toBe('2026-07-06') // Fri -> Mon
     expect(nextWorkingDay('2026-07-01')).toBe('2026-07-02') // Wed -> Thu
+    expect(nextWorkingDay('2026-07-04')).toBe('2026-07-06') // Sat -> Mon
+    expect(nextWorkingDay('2026-07-05')).toBe('2026-07-06') // Sun -> Mon
   })
 
   it('sameDayNextWeek adds 7 days', () => {
