@@ -19,9 +19,10 @@ test('meal stats sum items and scale by multiplier', () => {
 test('statsForRef dispatches on kind and tolerates dangling ids', () => {
   expect(statsForRef({ kind: 'food', id: 'banana' }, 2, db).kcal).toBe(210)
   expect(statsForRef({ kind: 'meal', id: 'nope' }, 1, db).kcal).toBe(0)
+  expect(statsForRef({ kind: 'food', id: 'nope' }, 1, db).kcal).toBe(0)
 })
 
-test('totalStats aggregates and round() floors noise', () => {
+test('totalStats aggregates and round() rounds for display', () => {
   const total = totalStats([
     { ref: { kind: 'food', id: 'oats' }, quantity: 80 },
     { ref: { kind: 'meal', id: 'bfast' }, quantity: 1 },

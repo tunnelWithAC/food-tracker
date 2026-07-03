@@ -1,6 +1,6 @@
 import type { MacroStats, Food, Meal, EntryRef } from './types'
 
-export const zeroStats: MacroStats = { kcal: 0, protein: 0, carbs: 0, fat: 0 }
+export const zeroStats: MacroStats = Object.freeze({ kcal: 0, protein: 0, carbs: 0, fat: 0 })
 
 export interface Db { foods: Record<string, Food>; meals: Record<string, Meal> }
 
