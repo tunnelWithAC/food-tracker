@@ -4,6 +4,7 @@ import { CartProvider } from './ui/CartContext'
 import Tracking from './screens/Tracking'
 import Planning from './screens/Planning'
 import Weight from './screens/Weight'
+import SettingsScreen from './screens/SettingsScreen'
 
 function RootRedirect() {
   const isWide = window.matchMedia('(min-width: 768px)').matches
@@ -18,7 +19,7 @@ export function AppRoutes() {
         <Route path="/track" element={<Tracking />} />
         <Route path="/plan" element={<Planning />} />
         <Route path="/weight" element={<Weight />} />
-        <Route path="/settings" element={<div>Settings screen</div>} />
+        <Route path="/settings" element={<SettingsScreen />} />
       </Routes>
     </AppShell>
   )
