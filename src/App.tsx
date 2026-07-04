@@ -1,3 +1,32 @@
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { AppShell } from './ui/AppShell'
+import { CartProvider } from './ui/CartContext'
+
+function RootRedirect() {
+  const isWide = window.matchMedia('(min-width: 768px)').matches
+  return <Navigate to={isWide ? '/plan' : '/track'} replace />
+}
+
+export function AppRoutes() {
+  return (
+    <AppShell>
+      <Routes>
+        <Route path="/" element={<RootRedirect />} />
+        <Route path="/track" element={<div>Tracking</div>} />
+        <Route path="/plan" element={<div>Planning</div>} />
+        <Route path="/weight" element={<div>Weight</div>} />
+        <Route path="/settings" element={<div>Settings screen</div>} />
+      </Routes>
+    </AppShell>
+  )
+}
+
 export default function App() {
-  return <div className="p-4 text-ink">Food Tracker</div>
+  return (
+    <BrowserRouter>
+      <CartProvider>
+        <AppRoutes />
+      </CartProvider>
+    </BrowserRouter>
+  )
 }
