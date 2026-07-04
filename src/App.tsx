@@ -3,6 +3,7 @@ import { AppShell } from './ui/AppShell'
 import { CartProvider } from './ui/CartContext'
 import Tracking from './screens/Tracking'
 import Planning from './screens/Planning'
+import Weight from './screens/Weight'
 
 function RootRedirect() {
   const isWide = window.matchMedia('(min-width: 768px)').matches
@@ -16,7 +17,7 @@ export function AppRoutes() {
         <Route path="/" element={<RootRedirect />} />
         <Route path="/track" element={<Tracking />} />
         <Route path="/plan" element={<Planning />} />
-        <Route path="/weight" element={<div>Weight</div>} />
+        <Route path="/weight" element={<Weight />} />
         <Route path="/settings" element={<div>Settings screen</div>} />
       </Routes>
     </AppShell>
