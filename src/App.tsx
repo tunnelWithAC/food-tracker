@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { AppShell } from './ui/AppShell'
 import { CartProvider } from './ui/CartContext'
+import Tracking from './screens/Tracking'
 
 function RootRedirect() {
   const isWide = window.matchMedia('(min-width: 768px)').matches
@@ -12,7 +13,7 @@ export function AppRoutes() {
     <AppShell>
       <Routes>
         <Route path="/" element={<RootRedirect />} />
-        <Route path="/track" element={<div>Tracking</div>} />
+        <Route path="/track" element={<Tracking />} />
         <Route path="/plan" element={<div>Planning</div>} />
         <Route path="/weight" element={<div>Weight</div>} />
         <Route path="/settings" element={<div>Settings screen</div>} />
