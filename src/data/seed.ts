@@ -42,16 +42,23 @@ export function seedState(todayIso: string): AppState {
     { id: 'seed-planned-6', date: day3, ref: { kind: 'meal', id: 'rice-chicken' }, quantity: 1 },
   ]
 
-  const setAt = `${addDays(todayIso, -30)}T09:00:00.000Z`
+  // The base "all" target is set first; per-day-of-week overrides are appended a
+  // minute later, matching real usage where a user sets a base target then toggles
+  // "custom per day" on. `resolveTarget` picks the latest matching record on ties by
+  // array order, so the dow records must be strictly newer than the `all` record for
+  // them to actually take effect.
+  const baseDay = addDays(todayIso, -30)
+  const setAt = `${baseDay}T09:00:00.000Z`
+  const dowSetAt = `${baseDay}T09:01:00.000Z`
   const targetRecords: TargetRecord[] = [
     { setAt, scope: 'all', targets: { kcal: 2100, protein: 140, carbs: 210, fat: 70 } },
-    { setAt, scope: 'dow', dayOfWeek: 1, targets: { kcal: 2100, protein: 140, carbs: 210, fat: 70 } },
-    { setAt, scope: 'dow', dayOfWeek: 2, targets: { kcal: 2100, protein: 140, carbs: 210, fat: 70 } },
-    { setAt, scope: 'dow', dayOfWeek: 3, targets: { kcal: 2100, protein: 140, carbs: 210, fat: 70 } },
-    { setAt, scope: 'dow', dayOfWeek: 4, targets: { kcal: 2100, protein: 140, carbs: 210, fat: 70 } },
-    { setAt, scope: 'dow', dayOfWeek: 5, targets: { kcal: 2300, protein: 140, carbs: 210, fat: 70 } },
-    { setAt, scope: 'dow', dayOfWeek: 6, targets: { kcal: 2500, protein: 140, carbs: 210, fat: 70 } },
-    { setAt, scope: 'dow', dayOfWeek: 0, targets: { kcal: 2300, protein: 140, carbs: 210, fat: 70 } },
+    { setAt: dowSetAt, scope: 'dow', dayOfWeek: 1, targets: { kcal: 2100, protein: 140, carbs: 210, fat: 70 } },
+    { setAt: dowSetAt, scope: 'dow', dayOfWeek: 2, targets: { kcal: 2100, protein: 140, carbs: 210, fat: 70 } },
+    { setAt: dowSetAt, scope: 'dow', dayOfWeek: 3, targets: { kcal: 2100, protein: 140, carbs: 210, fat: 70 } },
+    { setAt: dowSetAt, scope: 'dow', dayOfWeek: 4, targets: { kcal: 2100, protein: 140, carbs: 210, fat: 70 } },
+    { setAt: dowSetAt, scope: 'dow', dayOfWeek: 5, targets: { kcal: 2300, protein: 140, carbs: 210, fat: 70 } },
+    { setAt: dowSetAt, scope: 'dow', dayOfWeek: 6, targets: { kcal: 2500, protein: 140, carbs: 210, fat: 70 } },
+    { setAt: dowSetAt, scope: 'dow', dayOfWeek: 0, targets: { kcal: 2300, protein: 140, carbs: 210, fat: 70 } },
   ]
 
   const weightEntries: WeightEntry[] = WEIGHT_VALUES.map((valueKg, i) => ({
