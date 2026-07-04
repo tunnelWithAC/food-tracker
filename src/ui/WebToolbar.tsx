@@ -33,7 +33,12 @@ export function WebToolbar({ className = '' }: { className?: string }) {
         <NavLink to="/track" className={linkClass}>Tracking</NavLink>
         <NavLink to="/plan" className={linkClass}>Planning</NavLink>
         <NavLink to="/weight" className={linkClass}>Weight</NavLink>
-        <button type="button" onClick={openCart} className="relative rounded-md border-2 border-ink px-2 py-1">
+        <button
+          type="button"
+          data-testid="open-cart"
+          onClick={openCart}
+          className="relative rounded-md border-2 border-ink px-2 py-1"
+        >
           <span role="img" aria-label="Cart">🛒</span>
           <span
             data-testid="cart-badge"

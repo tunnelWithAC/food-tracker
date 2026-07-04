@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
-import Planning from './Planning'
+import { AppRoutes } from '../App'
 import { CartProvider } from '../ui/CartContext'
 import { resetForTests, getState } from '../data/store'
 import { seedState } from '../data/seed'
@@ -10,7 +10,9 @@ import { todayISO } from '../data/dates'
 beforeEach(() => resetForTests(seedState(todayISO())))
 
 async function openPanel() {
-  render(<MemoryRouter initialEntries={['/plan']}><CartProvider><Planning /></CartProvider></MemoryRouter>)
+  // Rendered via the app's real route tree (AppShell + WebToolbar) so the single global
+  // cart trigger in the toolbar is what this test clicks, matching production markup.
+  render(<MemoryRouter initialEntries={['/plan']}><CartProvider><AppRoutes /></CartProvider></MemoryRouter>)
   await userEvent.click(screen.getByTestId('open-cart'))
 }
 

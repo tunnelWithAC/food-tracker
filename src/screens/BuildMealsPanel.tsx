@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { MealItem } from '../data/types'
 import { saveMeal, appendPlannedEntries } from '../data/store'
 import { todayISO, addDays, dayOfWeek, formatDayCol } from '../data/dates'
-import type { ShoppingItem } from '../data/shopping'
+import { formatQty, type ShoppingItem } from '../data/shopping'
 import { Eyebrow } from '../ui/atoms'
 import { SaveMealModal } from './SaveMealModal'
 
@@ -35,7 +35,7 @@ export function BuildMealsPanel({
   const today = todayISO()
   const nextWeekStart = startOfNextWeek(today)
   const nextWeekDays = Array.from({ length: 7 }, (_, i) => addDays(nextWeekStart, i))
-  const [selectedDays, setSelectedDays] = useState<string[]>(() => nextWeekDays.slice(0, 4))
+  const [selectedDays, setSelectedDays] = useState<string[]>(() => nextWeekDays.slice(0, n))
   const [showSaveModal, setShowSaveModal] = useState(false)
 
   const toggleChecked = (foodId: string) => {
@@ -138,7 +138,7 @@ export function BuildMealsPanel({
                   −
                 </button>
                 <span className="w-14 text-center font-semibold">
-                  {it.unit === 'unit' ? `×${it.qty}` : `${it.qty} ${it.unit}`}
+                  {formatQty({ ...it, quantity: it.qty })}
                 </span>
                 <button
                   type="button"
@@ -208,7 +208,7 @@ export function BuildMealsPanel({
         </button>
         <button
           type="button"
-          disabled={selectedDays.length !== n}
+          disabled={selectedDays.length !== n || selectedItems.length === 0}
           onClick={handleCreate}
           className="flex-1 bg-ink text-paper rounded-[7px] py-1.5 text-sm font-semibold disabled:opacity-40"
         >

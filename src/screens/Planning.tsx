@@ -79,7 +79,7 @@ function DayColumn({
 
 export default function Planning() {
   const { foods, meals, plannedEntries, targetRecords } = useAppState()
-  const { cartOpen, openCart } = useCart()
+  const { cartOpen } = useCart()
   const [openMenu, setOpenMenu] = useState<'day' | 'week' | null>(null)
   const [activeDate, setActiveDate] = useState<string | null>(null)
 
@@ -96,15 +96,6 @@ export default function Planning() {
       <div className="border-b-[1.5px] border-line-2 px-4 py-2 flex justify-between">
         <div className="font-bold">{formatWeekRange(today)}</div>
         <div className="flex gap-2">
-          <button
-            type="button"
-            data-testid="open-cart"
-            onClick={openCart}
-            aria-label="Open shopping list"
-            className="border-[1.5px] border-ink rounded-[7px] px-2.5 py-1 text-xs font-semibold"
-          >
-            🛒
-          </button>
           <div className="relative">
             <button
               type="button"
