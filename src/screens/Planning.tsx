@@ -9,6 +9,7 @@ import { StatChip, MacroBar } from '../ui/atoms'
 import { AddSearchSheet } from '../ui/AddSearchSheet'
 import { CopyMenu } from '../ui/CopyMenu'
 import { useCart } from '../ui/CartContext'
+import { ShoppingPanel } from './ShoppingPanel'
 
 function entryName(ref: EntryRef, db: Db): string {
   return ref.kind === 'food' ? (db.foods[ref.id]?.name ?? '') : (db.meals[ref.id]?.name ?? '')
@@ -78,7 +79,7 @@ function DayColumn({
 
 export default function Planning() {
   const { foods, meals, plannedEntries, targetRecords } = useAppState()
-  const { cartOpen } = useCart()
+  const { cartOpen, openCart } = useCart()
   const [openMenu, setOpenMenu] = useState<'day' | 'week' | null>(null)
   const [activeDate, setActiveDate] = useState<string | null>(null)
 
@@ -95,6 +96,15 @@ export default function Planning() {
       <div className="border-b-[1.5px] border-line-2 px-4 py-2 flex justify-between">
         <div className="font-bold">{formatWeekRange(today)}</div>
         <div className="flex gap-2">
+          <button
+            type="button"
+            data-testid="open-cart"
+            onClick={openCart}
+            aria-label="Open shopping list"
+            className="border-[1.5px] border-ink rounded-[7px] px-2.5 py-1 text-xs font-semibold"
+          >
+            🛒
+          </button>
           <div className="relative">
             <button
               type="button"
@@ -154,10 +164,7 @@ export default function Planning() {
         title={`Add to ${activeDate ? formatDayCol(activeDate) : ''}`}
       />
 
-      {cartOpen && (
-        // Mount point for the shopping list panel (Task 14 fills this in).
-        <div data-testid="shopping-panel-mount" />
-      )}
+      {cartOpen && <ShoppingPanel />}
     </div>
   )
 }
