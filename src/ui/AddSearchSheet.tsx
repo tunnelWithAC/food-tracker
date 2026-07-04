@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { EntryRef } from '../data/types'
 import { useAppState } from '../data/store'
 import { searchItems } from '../data/search'
@@ -12,6 +12,19 @@ export function AddSearchSheet({ open, onClose, onPick, title }: {
 }) {
   const { foods, meals, logEntries } = useAppState()
   const [query, setQuery] = useState('')
+
+  useEffect(() => {
+    if (open) setQuery('')
+  }, [open])
+
+  useEffect(() => {
+    if (!open) return
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+    }
+    document.addEventListener('keydown', handleKeyDown)
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  }, [open, onClose])
 
   if (!open) return null
 
@@ -30,7 +43,11 @@ export function AddSearchSheet({ open, onClose, onPick, title }: {
     <div className="fixed inset-0 z-50">
       <div className="fixed inset-0 bg-[rgba(40,38,34,.18)]" onClick={onClose} />
       <div className="fixed inset-x-0 bottom-0 md:inset-0 md:flex md:items-center md:justify-center">
-        <div className="relative w-full border-2 border-ink rounded-t-xl bg-paper shadow-card p-4 md:w-[420px] md:rounded-xl">
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="relative w-full border-2 border-ink rounded-t-xl bg-paper shadow-card p-4 md:w-[420px] md:rounded-xl"
+        >
           <div className="mb-2 text-sm font-bold">{title}</div>
           <input
             autoFocus

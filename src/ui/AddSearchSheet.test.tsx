@@ -16,3 +16,24 @@ test('search, rank, and pick', async () => {
   await userEvent.click(rows[0])
   expect(onPick).toHaveBeenCalledWith({ kind: 'meal', id: 'chicken-salad' }, 1)
 })
+
+test('pressing Escape calls onClose', async () => {
+  const onClose = vi.fn()
+  render(<AddSearchSheet open onClose={onClose} onPick={() => {}} title="Add to 8:00" />)
+  await userEvent.keyboard('{Escape}')
+  expect(onClose).toHaveBeenCalled()
+})
+
+test('query resets when the sheet is reopened', async () => {
+  const { rerender } = render(
+    <AddSearchSheet open onClose={() => {}} onPick={() => {}} title="Add to 8:00" />
+  )
+  const input = screen.getByPlaceholderText('Search food or meal…') as HTMLInputElement
+  await userEvent.type(input, 'chicken')
+  expect(input.value).toBe('chicken')
+
+  rerender(<AddSearchSheet open={false} onClose={() => {}} onPick={() => {}} title="Add to 8:00" />)
+  rerender(<AddSearchSheet open onClose={() => {}} onPick={() => {}} title="Add to 8:00" />)
+
+  expect(screen.getByPlaceholderText('Search food or meal…')).toHaveValue('')
+})
