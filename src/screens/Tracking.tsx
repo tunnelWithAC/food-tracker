@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAppState, addLogEntry } from '../data/store'
-import { makeDb, totalStats, round } from '../data/stats'
+import { makeDb, totalStats, round, refName } from '../data/stats'
 import { resolveTarget } from '../data/targets'
 import { todayISO, addDays, formatStepper, formatSlot } from '../data/dates'
 import { StatChip, MacroBar, ProgressBar } from '../ui/atoms'
@@ -11,10 +11,6 @@ import type { Db } from '../data/stats'
 
 function qtyLabel(food: Food, quantity: number): string {
   return food.servingUnit === 'unit' ? `×${quantity}` : `${quantity}${food.servingUnit}`
-}
-
-function entryName(ref: EntryRef, db: Db): string {
-  return ref.kind === 'food' ? (db.foods[ref.id]?.name ?? '') : (db.meals[ref.id]?.name ?? '')
 }
 
 function TimelineSlot({
@@ -68,7 +64,7 @@ function TimelineSlot({
         return (
           <div key={e.id} className="pl-[45px] flex items-center justify-between">
             <span className="text-ink-soft text-[13px] flex items-center gap-1.5">
-              {entryName(e.ref, db)}
+              {refName(e.ref, db)}
               {label && ` · ${label}`}
               {isMeal && (
                 <span className="rounded border border-border-2 px-1 text-[9px] text-faint">meal</span>

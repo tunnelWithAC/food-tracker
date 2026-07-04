@@ -1,8 +1,6 @@
 import type { WeightEntry } from '../data/types'
 import { toDisplay } from '../data/weight'
-import { parseISO } from '../data/dates'
-
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+import { parseISO, MONTHS } from '../data/dates'
 
 const WIDTH = 300
 const HEIGHT = 80

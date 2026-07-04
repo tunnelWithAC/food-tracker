@@ -22,9 +22,17 @@ export function getState(): AppState {
   return state
 }
 
+function persist(next: AppState): void {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(next))
+  } catch {
+    // Safari Private Browsing or quota exhaustion: keep running in-memory only.
+  }
+}
+
 export function setState(update: (s: AppState) => AppState): void {
   state = update(state)
-  localStorage.setItem(KEY, JSON.stringify(state))
+  persist(state)
   listeners.forEach(l => l())
 }
 
@@ -39,7 +47,7 @@ export function useAppState(): AppState {
 
 export function resetForTests(next: AppState): void {
   state = next
-  localStorage.setItem(KEY, JSON.stringify(state))
+  persist(state)
   listeners.forEach(l => l())
 }
 

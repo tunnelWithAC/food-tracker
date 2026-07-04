@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { EntryRef, MacroStats, PlannedEntry } from '../data/types'
 import { useAppState, addPlannedEntry } from '../data/store'
-import { makeDb, statsForRef, round } from '../data/stats'
+import { makeDb, statsForRef, totalStats, round, refName } from '../data/stats'
 import type { Db } from '../data/stats'
 import { resolveTarget } from '../data/targets'
 import { todayISO, addDays, formatDayCol, formatWeekRange } from '../data/dates'
@@ -10,10 +10,6 @@ import { AddSearchSheet } from '../ui/AddSearchSheet'
 import { CopyMenu } from '../ui/CopyMenu'
 import { useCart } from '../ui/CartContext'
 import { ShoppingPanel } from './ShoppingPanel'
-
-function entryName(ref: EntryRef, db: Db): string {
-  return ref.kind === 'food' ? (db.foods[ref.id]?.name ?? '') : (db.meals[ref.id]?.name ?? '')
-}
 
 function DayColumn({
   date,
@@ -28,15 +24,7 @@ function DayColumn({
   target: MacroStats
   onAdd(date: string): void
 }) {
-  const dayStats = round(
-    entries.reduce(
-      (acc, e) => {
-        const s = statsForRef(e.ref, e.quantity, db)
-        return { kcal: acc.kcal + s.kcal, protein: acc.protein + s.protein, carbs: acc.carbs + s.carbs, fat: acc.fat + s.fat }
-      },
-      { kcal: 0, protein: 0, carbs: 0, fat: 0 },
-    ),
-  )
+  const dayStats = round(totalStats(entries, db))
   const hasEntries = entries.length > 0
 
   return (
@@ -57,7 +45,7 @@ function DayColumn({
         const stats = round(statsForRef(e.ref, e.quantity, db))
         return (
           <div key={e.id} className="border-[1.5px] border-border-3 rounded-[7px] p-2 mb-2">
-            <div className="font-semibold text-xs">{entryName(e.ref, db)}</div>
+            <div className="font-semibold text-xs">{refName(e.ref, db)}</div>
             <div className="flex items-center gap-1.5">
               <span className="text-faint text-[10px]">{stats.kcal}</span>
               <MacroBar stats={stats} className="w-12" />

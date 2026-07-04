@@ -47,3 +47,7 @@ export function totalStats(entries: { ref: EntryRef; quantity: number }[], db: D
 export function round(s: MacroStats): MacroStats {
   return { kcal: Math.round(s.kcal), protein: Math.round(s.protein), carbs: Math.round(s.carbs), fat: Math.round(s.fat) }
 }
+
+export function refName(ref: EntryRef, db: Db): string {
+  return ref.kind === 'food' ? (db.foods[ref.id]?.name ?? '') : (db.meals[ref.id]?.name ?? '')
+}

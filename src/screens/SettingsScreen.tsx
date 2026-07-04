@@ -2,12 +2,12 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAppState, updateSettings, appendTargetRecords } from '../data/store'
 import { resolveTarget } from '../data/targets'
-import { todayISO, addDays, dayOfWeek, formatHour } from '../data/dates'
+import { todayISO, addDays, dayOfWeek, formatHour, DAYS } from '../data/dates'
 import type { MacroStats, TargetRecord } from '../data/types'
 
 // Mon..Sun display order (seed/wireframe order), independent of JS's Sun=0 dayOfWeek numbering.
 const WEEK_DOWS = [1, 2, 3, 4, 5, 6, 0]
-const DOW_LABEL: Record<number, string> = { 0: 'Sun', 1: 'Mon', 2: 'Tue', 3: 'Wed', 4: 'Thu', 5: 'Fri', 6: 'Sat' }
+// DAYS (from data/dates) is indexed Sun=0..Sat=6, matching JS's dayOfWeek numbering directly.
 
 function nowIso(): string {
   return new Date().toISOString()
@@ -53,9 +53,9 @@ function DayTile({ dow, kcal, onCommit }: { dow: number; kcal: number; onCommit(
     <div
       className={`flex-1 rounded-md p-1 text-center ${focused ? 'border-[1.5px] border-ink' : 'border-[1.5px] border-border-2'}`}
     >
-      <div className="text-[10px] text-faint">{DOW_LABEL[dow]}</div>
+      <div className="text-[10px] text-faint">{DAYS[dow]}</div>
       <input
-        aria-label={`${DOW_LABEL[dow]} kcal`}
+        aria-label={`${DAYS[dow]} kcal`}
         type="number"
         key={kcal}
         defaultValue={kcal}
