@@ -19,6 +19,14 @@ describe('weight helpers', () => {
     expect(weightDelta(entries, '2026-07-02')).toBe(-0.3)
   })
 
+  test('delta normalizes negative zero to positive zero', () => {
+    const entries = [
+      { date: '2026-07-01', valueKg: 74.3 },
+      { date: '2026-07-02', valueKg: 74.25 },
+    ]
+    expect(Object.is(weightDelta(entries, '2026-07-02'), -0)).toBe(false)
+  })
+
   test('kg/lb conversion round-trips to 1dp', () => {
     expect(toDisplay(74.2, 'kg')).toBe(74.2)
     expect(toDisplay(74.2, 'lb')).toBe(163.6)

@@ -10,7 +10,8 @@ export function upsertWeight(entries: WeightEntry[], date: string, valueKg: numb
 export function weightDelta(sortedEntries: WeightEntry[], date: string): number | null {
   const idx = sortedEntries.findIndex(e => e.date === date)
   if (idx <= 0) return null
-  return +(sortedEntries[idx].valueKg - sortedEntries[idx - 1].valueKg).toFixed(1)
+  const delta = +(sortedEntries[idx].valueKg - sortedEntries[idx - 1].valueKg).toFixed(1)
+  return delta === 0 ? 0 : delta
 }
 
 export function toDisplay(valueKg: number, unit: 'kg' | 'lb'): number {
