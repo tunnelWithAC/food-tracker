@@ -33,3 +33,28 @@ test('+ adds an entry to that slot', async () => {
   await userEvent.click((await screen.findAllByRole('button', { name: /banana/i }))[0])
   expect(getState().logEntries.some(e => e.hourSlot === 15)).toBe(true)
 })
+
+test('out-of-range history entries stay visible in timeline', () => {
+  const today = todayISO()
+  const stateWithOutOfRange = seedState(today)
+  // Add entry at 5am (before 7am start)
+  stateWithOutOfRange.logEntries.push({
+    id: 'test-early-entry',
+    date: today,
+    hourSlot: 5,
+    ref: { kind: 'food', id: 'banana' },
+    quantity: 1,
+    loggedAt: `${today}T05:00:00.000Z`,
+  })
+  resetForTests(stateWithOutOfRange)
+
+  setup()
+
+  // Assert out-of-range hour with entry IS rendered
+  expect(screen.getByText('5:00')).toBeInTheDocument()
+  expect(screen.getByTestId('slot-5')).toBeInTheDocument()
+  expect(within(screen.getByTestId('slot-5')).getByText(/Banana/)).toBeInTheDocument()
+
+  // Assert empty out-of-range hour (23:00, after 22:00 end) is NOT rendered
+  expect(screen.queryByText('23:00')).not.toBeInTheDocument()
+})
